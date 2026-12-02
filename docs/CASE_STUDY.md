@@ -64,6 +64,6 @@ No usage data exists. If this shipped, I would track the metrics in [PRODUCT_MET
 - Live Claude mode is tested only with a simulated client; run it against the real API and measure latency, cost, and removal rate.
 - Keyword routing handles seven question types; a model-based router would handle more phrasing.
 - Activation is simulated; share links require sign-in.
-- Not yet deployed; see [DEPLOYMENT.md](DEPLOYMENT.md).
+- The live demo runs on free tiers (Vercel and Render), so the API sleeps when idle and its hosted speed has not been measured yet; see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 *Built with AI-assisted development (Claude) as a product management portfolio piece. All consumers, brands, segments, and integrations are fictional.*

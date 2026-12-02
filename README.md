@@ -48,7 +48,7 @@ Marketers often get audience numbers without denominators, compare segments by r
 | Simulated activation: fictional destinations, segment sends with status, audit log | ✅ Phase 5 |
 | Brands page (BDI for every brand by segment) and private Saved Views | ✅ Phase 6 |
 | Accessibility review (0 automated WCAG AA violations on 25 scans), security review, performance report | ✅ Phase 6 |
-| Docker images, CI workflow, Render and Vercel deployment config | ✅ Phase 6 (not deployed) |
+| Docker images, CI workflow, Render and Vercel deployment config | ✅ Phase 6 (deployed: [live demo](https://audiencelens-pi.vercel.app)) |
 
 ## Tech stack
 

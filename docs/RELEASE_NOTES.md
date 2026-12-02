@@ -12,7 +12,7 @@
 - 207 automated tests (161 backend, 46 frontend).
 
 ### Not done
-- The public demo is not deployed; that needs the owner's Render and Vercel accounts.
+- The public demo is deployed at https://audiencelens-pi.vercel.app (Vercel web app, Render API and database, free tiers).
 
 ## 0.5.0 — Enterprise workflows (Phase 5) · 2026-11-30
 
