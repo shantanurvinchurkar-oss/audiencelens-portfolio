@@ -1,0 +1,47 @@
+# Local development: `make db` starts only PostgreSQL.
+# Full stack in containers (API + web + database): `docker compose --profile full up --build`.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: audiencelens-db
+    environment:
+      POSTGRES_USER: audiencelens
+      POSTGRES_PASSWORD: audiencelens  # local development only
+      POSTGRES_DB: audiencelens
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U audiencelens"]
+      interval: 3s
+      retries: 20
+
+  api:
+    profiles: ["full"]
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://audiencelens:audiencelens@db:5432/audiencelens
+      ENVIRONMENT: development  # local only; production requires a real JWT_SECRET
+      CORS_ORIGINS: http://localhost:3000
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    profiles: ["full"]
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

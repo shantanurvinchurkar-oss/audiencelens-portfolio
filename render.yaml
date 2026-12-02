@@ -1,0 +1,31 @@
+# Render Blueprint for the API and database (frontend deploys to Vercel).
+# See docs/DEPLOYMENT.md. Nothing is created until someone applies this Blueprint in Render.
+databases:
+  - name: audiencelens-db
+    plan: free
+    databaseName: audiencelens
+    user: audiencelens
+
+services:
+  - type: web
+    name: audiencelens-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: audiencelens-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false # set to the Vercel URL, e.g. https://audiencelens.vercel.app
+      - key: ANTHROPIC_API_KEY
+        sync: false # optional; leave empty for free mock AI mode
